@@ -7,9 +7,9 @@
     "@astrojs/check": "^0.9.12",
     "@axe-core/playwright": "^4.14.1",
     "lighthouse": "^13.7.0",
-    "playwright": "1.65.1",
+    "playwright": "1.65.2",
     "sharp": "^0.35.6",
-    "typescript": "^6.0.3"
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
