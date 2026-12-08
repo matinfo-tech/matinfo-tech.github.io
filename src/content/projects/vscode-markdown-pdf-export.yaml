@@ -1,0 +1,13 @@
+name: Markdown PDF Export for VS Code
+family: markdown-pdf-export
+pitch: The real PDF beside your Markdown, as you type. Design the header, footer, page numbers and logo by clicking, then export.
+repo: matinfo-tech/vscode-markdown-pdf-export
+docs: https://markdown-pdf.matinfo.tech/
+license: MIT
+note: Search for Markdown PDF Export in the Extensions view, or install it from a marketplace below.
+channels:
+  - kind: vscode
+    url: https://marketplace.visualstudio.com/items?itemName=matinfo-tech.markdown-pdf-export
+  - kind: openvsx
+    url: https://open-vsx.org/extension/matinfo-tech/markdown-pdf-export
+order: 2

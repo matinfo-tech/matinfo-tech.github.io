@@ -1,0 +1,58 @@
+@font-face {
+  font-family: 'Montserrat';
+  src: url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Figtree';
+  src: url('../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
+  font-weight: 300 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
+  font-weight: 100 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+
+  /* Follow the theme */
+  --bg: light-dark(#f6f6f7, #06131b);
+  --surface: light-dark(#ffffff, #0a1d27);
+  --text: light-dark(#06131b, #f6f6f7);
+  --muted: light-dark(#4a6472, #9fb8c4);
+  --line: light-dark(#d5dde2, #1a3748);
+  --line-strong: light-dark(#6b8593, #4f7d96);
+  --accent: light-dark(#007a45, #05c36c);
+  --code-bg: light-dark(#e9eef1, #06131b);
+
+  /* The masthead and the contribute panel keep the banner's navy in both themes */
+  --navy: #06131b;
+  --navy-teal: #0c272b;
+  --on-navy: #f6f6f7;
+  --on-navy-muted: #9fb8c4;
+  --on-navy-line: #4f7d96;
+  --green: #05c36c;
+  --mint: #00e59c;
+
+  --font-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+  --font-text: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+
+  --page-width: 72rem;
+  --gutter: 1.5rem;
+  --radius-card: 16px;
+  --radius-panel: 20px;
+  --radius-code: 8px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

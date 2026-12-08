@@ -1,0 +1,54 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import { formatStars, getStars } from '../lib/github';
+import { channelLabels } from '../lib/site';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { name, repo, docs, license, channels } = Astro.props.project.data;
+const stars = formatStars(await getStars(repo, license));
+---
+
+<ul class="pills">
+  <li><a href={`https://github.com/${repo}`}>Repository<span class="sr-only"> of {name}</span></a></li>
+  {docs && <li><a href={docs}>Docs<span class="sr-only"> of {name}</span></a></li>}
+  {
+    channels.map((channel) => (
+      <li>
+        <a href={channel.url}>
+          {channelLabels[channel.kind]}
+          <span class="sr-only"> page of {name}</span>
+        </a>
+      </li>
+    ))
+  }
+  {stars && <li class="stars">{stars}</li>}
+</ul>
+
+<style>
+  .pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.875rem;
+  }
+  a {
+    display: block;
+    border: 1px solid var(--line-strong);
+    border-radius: 999px;
+    padding: 0.2rem 0.8rem;
+    text-decoration: none;
+    font-weight: 500;
+  }
+  a:hover {
+    border-color: var(--accent);
+    text-decoration: underline;
+  }
+  .stars {
+    color: var(--muted);
+    padding-left: 0.25rem;
+  }
+</style>

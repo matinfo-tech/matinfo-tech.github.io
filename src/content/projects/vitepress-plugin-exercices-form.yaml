@@ -1,0 +1,11 @@
+name: vitepress-plugin-exercices-form
+family: vitepress-plugins
+pitch: Adds interactive answer boxes to exercise pages, with answers kept in the browser and PDF export on the reader's device.
+install: npm install @matinfo/vitepress-plugin-exercices-form html2pdf.js
+repo: matinfo-tech/vitepress-plugin-exercices-form
+license: GPL-3.0
+note: No documentation site yet. The README in the repository is the reference.
+channels:
+  - kind: npm
+    url: https://www.npmjs.com/package/@matinfo/vitepress-plugin-exercices-form
+order: 2

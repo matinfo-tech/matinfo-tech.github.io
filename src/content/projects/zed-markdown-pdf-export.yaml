@@ -1,0 +1,9 @@
+name: Markdown PDF Export for Zed
+family: markdown-pdf-export
+pitch: Export Markdown to PDF from Zed's Agent, with your header, footer, page numbers and logo.
+install: npx -y markdown-pdf-export setup zed
+repo: matinfo-tech/zed-markdown-pdf-export
+docs: https://markdown-pdf.matinfo.tech/
+license: MIT
+note: Not in the Zed extension list yet. The repository explains how to set it up in Zed.
+order: 3

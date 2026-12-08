@@ -1,0 +1,121 @@
+---
+import montserratUrl from '@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2?url';
+import contoursUrl from '../assets/contours.svg?url';
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { site } from '../lib/site';
+import '../styles/tokens.css';
+import '../styles/base.css';
+
+interface Props {
+  /** Page name. Leave empty on the home page. */
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+}
+
+const { title, description = site.description, noindex = false } = Astro.props;
+const fullTitle = title ? `${title} | ${site.name}` : `${site.name} | ${site.tagline}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const socialImage = new URL('/og.png', Astro.site);
+
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.name,
+  url: Astro.site,
+  logo: new URL('/icon-512.png', Astro.site),
+  email: site.email,
+  sameAs: [site.github],
+  address: { '@type': 'PostalAddress', addressCountry: 'CH' },
+};
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#06131b" />
+
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={montserratUrl} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${site.name}. ${site.tagline}`} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(organization)} />
+    <script is:inline>
+      try {
+        var theme = localStorage.getItem('mt-theme');
+        if (theme === 'light' || theme === 'dark') document.documentElement.dataset.theme = theme;
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to the content</a>
+    <header class="site-header">
+      <div class="wrap"><Header /></div>
+    </header>
+    <main id="main">
+      <div class="mast">
+        <img class="contours" src={contoursUrl} alt="" width="832" height="832" />
+        <div class="wrap"><slot name="mast" /></div>
+      </div>
+      <div class="wrap"><slot /></div>
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  /* The header sits on top of the navy masthead, which belongs to the main content. */
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 1;
+  }
+  .mast {
+    position: relative;
+    overflow: hidden;
+    padding-top: 5rem;
+    background: linear-gradient(115deg, var(--navy) 55%, var(--navy-teal));
+    color: var(--on-navy);
+  }
+  .mast .wrap {
+    position: relative;
+  }
+  .contours {
+    position: absolute;
+    right: -8rem;
+    top: -6rem;
+    width: 52rem;
+    height: 52rem;
+    opacity: 0.28;
+    pointer-events: none;
+  }
+
+  @media (max-width: 900px) {
+    .contours {
+      right: -22rem;
+      top: -10rem;
+      opacity: 0.2;
+    }
+  }
+</style>

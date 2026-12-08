@@ -1,0 +1,101 @@
+---
+import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import type { GetStaticPaths } from 'astro';
+import Contribute from '../../components/Contribute.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Base from '../../layouts/Base.astro';
+
+interface Props {
+  family: CollectionEntry<'families'>;
+}
+
+export const getStaticPaths = (async () => {
+  const families = await getCollection('families');
+  return families.map((family) => ({ params: { family: family.id }, props: { family } }));
+}) satisfies GetStaticPaths;
+
+const { family } = Astro.props;
+const { name, pitch, audience, example, notes } = family.data;
+const projects = (await getCollection('projects', (project) => project.data.family.id === family.id)).sort(
+  (a, b) => a.data.order - b.data.order,
+);
+const lead = await getEntry(family.data.lead);
+---
+
+<Base title={name} description={pitch}>
+  <PageTitle slot="mast" title={name} lead={pitch}>
+    <p class="crumb" slot="before"><a href="/products/">Products</a></p>
+  </PageTitle>
+
+  <section class="section" aria-labelledby="audience-title">
+    <h2 id="audience-title">Who it is for</h2>
+    <div class="prose">
+      <p>{audience}</p>
+      {notes.map((note) => <p class="muted">{note}</p>)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="tools-title">
+    <h2 id="tools-title">Tools</h2>
+    <div class="cards">
+      {projects.map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="example-title">
+    <h2 id="example-title">Example</h2>
+    <figure class="example">
+      <figcaption>{example.caption}</figcaption>
+      <pre tabindex="0"><code>{example.code.trimEnd()}</code></pre>
+    </figure>
+    {
+      lead.data.docs && (
+        <p class="more">
+          More examples are in the <a href={lead.data.docs}>{lead.data.name} documentation</a>.
+        </p>
+      )
+    }
+  </section>
+
+  <Contribute />
+</Base>
+
+<style>
+  .crumb {
+    margin-bottom: 0.75rem;
+    font-size: 0.9375rem;
+  }
+  .crumb a {
+    color: var(--on-navy-muted);
+  }
+  .crumb a:hover {
+    color: var(--mint);
+  }
+  .crumb a:focus-visible {
+    outline-color: var(--mint);
+  }
+  .example {
+    max-width: 48rem;
+  }
+  figcaption {
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+  }
+  pre {
+    overflow-x: auto;
+    padding: 1.25rem 1.5rem;
+    border-radius: 12px;
+    border: 1px solid #1a3748;
+    background: var(--navy);
+    color: var(--on-navy);
+    font-size: 0.8125rem;
+    line-height: 1.7;
+  }
+  pre:focus-visible {
+    outline-color: var(--accent);
+  }
+  .more {
+    margin-top: 1.25rem;
+  }
+</style>

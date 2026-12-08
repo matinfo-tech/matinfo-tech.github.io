@@ -1,0 +1,15 @@
+name: markdown-pdf-export
+family: markdown-pdf-export
+pitch: The core, the command line and the MCP server. Design pages in Studio, then export from any MCP client or the terminal.
+install: npx -y markdown-pdf-export report.md
+repo: matinfo-tech/markdown-pdf-export
+docs: https://markdown-pdf.matinfo.tech/
+license: MIT
+channels:
+  - kind: npm
+    url: https://www.npmjs.com/package/markdown-pdf-export
+  - kind: vscode
+    url: https://marketplace.visualstudio.com/items?itemName=matinfo-tech.markdown-pdf-export
+  - kind: openvsx
+    url: https://open-vsx.org/extension/matinfo-tech/markdown-pdf-export
+order: 1
