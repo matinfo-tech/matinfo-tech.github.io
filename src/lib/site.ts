@@ -28,4 +28,6 @@ export const channelLabels = {
   vscode: 'VS Code Marketplace',
   openvsx: 'Open VSX',
   homebrew: 'Homebrew',
+  chrome: 'Chrome Web Store',
+  firefox: 'Firefox Add-ons',
 } as const;

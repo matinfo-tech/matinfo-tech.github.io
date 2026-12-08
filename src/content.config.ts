@@ -37,7 +37,7 @@ const projects = defineCollection({
     channels: z
       .array(
         z.object({
-          kind: z.enum(['npm', 'pypi', 'vscode', 'openvsx', 'homebrew']),
+          kind: z.enum(['npm', 'pypi', 'vscode', 'openvsx', 'homebrew', 'chrome', 'firefox']),
           url: httpsUrl,
         }),
       )

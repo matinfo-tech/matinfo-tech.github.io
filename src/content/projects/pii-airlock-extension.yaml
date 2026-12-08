@@ -4,6 +4,9 @@ family: pii-airlock
 pitch: A browser extension that swaps personal data for placeholders in AI chat messages, on your device, before you hit send.
 repo: matinfo-tech/pii-airlock-extension
 license: MIT
-status: source-only
-note: Not in the Chrome or Firefox stores yet. The repository explains how to build it.
+channels:
+  - kind: chrome
+    url: https://chromewebstore.google.com/detail/pii-airlock/idpeabdpdnjmkdichciggghcggoblbjg
+  - kind: firefox
+    url: https://addons.mozilla.org/en-US/firefox/addon/pii-airlock/
 order: 2
