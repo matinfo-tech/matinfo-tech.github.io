@@ -48,7 +48,7 @@ h3 {
 a {
   color: var(--accent);
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.22em;
+  text-underline-offset: 0.12em;
 }
 a:hover {
   text-decoration-thickness: 2px;
@@ -98,6 +98,12 @@ pre {
 }
 .soft {
   color: var(--ink-soft);
+}
+
+/* "Tech" of the wordmark, in the brand green. On paper, --accent is the shade that keeps
+   text contrast; the header, on navy, uses --green. */
+.tech {
+  color: var(--accent);
 }
 
 /* Technical labels: mono, small, sentence case */

@@ -8,7 +8,9 @@ const lead = 'Independent software engineering focused on developer tools, priva
 ---
 
 <Base title="About" description={`Who is behind Matinfo Tech, and how to get in touch. ${lead}`}>
-  <PageTitle title="About Matinfo Tech" lead={lead} />
+  <PageTitle title="About Matinfo Tech" lead={lead}>
+    <Fragment slot="title">About Matinfo <span class="tech">Tech</span></Fragment>
+  </PageTitle>
 
   <section class="sheet" aria-labelledby="what-title">
     <div class="wrap split">
