@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import Contribute from '../../components/Contribute.astro';
+import PageTitle from '../../components/PageTitle.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import Base from '../../layouts/Base.astro';
+
+const families = (await getCollection('families')).sort((a, b) => a.data.order - b.data.order);
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
+const lead = 'Every tool is open source. Each card links to the repository, the docs and the places to install it from.';
+---
+
+<Base title="Products" description={`The open-source tools of Matinfo Tech, in three families. ${lead}`}>
+  <PageTitle slot="mast" title="Products" lead={lead} />
+
+  {
+    families.map((family) => (
+      <section class="section" aria-labelledby={`${family.id}-title`}>
+        <h2 id={`${family.id}-title`}>
+          <a href={`/products/${family.id}/`}>{family.data.name}</a>
+        </h2>
+        <p class="pitch">{family.data.pitch}</p>
+        <div class="cards">
+          {projects
+            .filter((project) => project.data.family.id === family.id)
+            .map((project) => (
+              <ProjectCard project={project} />
+            ))}
+        </div>
+      </section>
+    ))
+  }
+
+  <Contribute />
+</Base>
+
+<style>
+  .section > h2 {
+    margin-bottom: 0.75rem;
+  }
+  h2 a {
+    color: var(--text);
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+  h2 a:hover {
+    color: var(--accent);
+  }
+  .pitch {
+    max-width: 42rem;
+    margin-bottom: 2rem;
+    color: var(--muted);
+  }
+</style>

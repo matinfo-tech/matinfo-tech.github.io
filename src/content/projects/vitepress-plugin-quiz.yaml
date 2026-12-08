@@ -1,0 +1,11 @@
+name: vitepress-plugin-quiz
+family: vitepress-plugins
+pitch: Adds interactive quizzes to your Markdown pages with a simple quiz block. Single choice, multiple choice, fill in the blank and association questions.
+install: npm install @matinfo/vitepress-plugin-quiz
+repo: matinfo-tech/vitepress-plugin-quiz
+docs: https://matinfo-tech.github.io/vitepress-plugin-quiz/
+license: GPL-3.0
+channels:
+  - kind: npm
+    url: https://www.npmjs.com/package/@matinfo/vitepress-plugin-quiz
+order: 1

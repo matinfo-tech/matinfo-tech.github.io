@@ -1,0 +1,14 @@
+name: pii-airlock
+family: pii-airlock
+pitch: Python command line, local gateway and Claude Code hooks that keep personal data out of AI requests. Built on Microsoft Presidio.
+install: pipx install pii-airlock
+repo: matinfo-tech/pii-airlock
+docs: https://pii-airlock.matinfo.tech/
+license: MIT
+status: beta
+channels:
+  - kind: pypi
+    url: https://pypi.org/project/pii-airlock/
+  - kind: homebrew
+    url: https://github.com/matinfo-tech/homebrew-tap
+order: 1

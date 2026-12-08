@@ -1,0 +1,54 @@
+- id: pii-airlock
+  name: PII Airlock
+  pitch: A local privacy layer for AI tools. It swaps personal data for placeholders before a request leaves your machine, then restores the originals in the reply.
+  audience: For developers who use Claude Code, Copilot, Codex, Cursor, Aider or a chatbot with real data.
+  order: 1
+  lead: pii-airlock
+  example:
+    caption: Scrub a line of text from the terminal
+    code: |
+      echo "Contact John Smith at john@example.com" | pii-airlock scrub
+      # → Contact <PERSON_482913> at <EMAIL_ADDRESS_093117>
+  notes:
+    - Detection runs on your machine and is built on Microsoft Presidio.
+    - Detection is best-effort, not a guarantee.
+
+- id: markdown-pdf-export
+  name: Markdown PDF Export
+  pitch: Turn Markdown into a PDF worth sending, with your header, footer, page numbers and logo.
+  audience: For people who write reports and documentation in Markdown, in VS Code, Zed, an AI assistant or the terminal.
+  order: 2
+  lead: markdown-pdf-export
+  example:
+    caption: Set the page layout in the front matter of a Markdown file
+    code: |
+      ---
+      title: Quarterly report
+      author: Jane Smith
+      pdf:
+        orientation: landscape
+        footer:
+          center_text: "Draft, page {page}"
+      ---
+  notes:
+    - The export runs on your computer. It needs Node.js 20 or newer and Google Chrome or Microsoft Edge.
+
+- id: vitepress-plugins
+  name: VitePress plugins
+  pitch: Interactive quizzes and exercise answer boxes for VitePress pages, written in plain Markdown.
+  audience: For teachers and documentation authors who publish course material with VitePress.
+  order: 3
+  lead: vitepress-plugin-quiz
+  example:
+    caption: A quiz question in a Markdown page
+    code: |
+      :::quiz
+      question: What does CSS stand for?
+      answer: Computer Style Sheets
+      answer-correct: Cascading Style Sheets
+      answer: Creative Style Sheets
+      explanation: CSS = **Cascading Style Sheets** — the language that styles web pages.
+      shuffle: true
+      :::
+  notes:
+    - Live demos are in the quiz plugin's own documentation.

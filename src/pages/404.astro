@@ -1,0 +1,12 @@
+---
+import PageTitle from '../components/PageTitle.astro';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Page not found" noindex>
+  <PageTitle slot="mast" title="Page not found" lead="This address does not match a page of the site. It may have moved." />
+
+  <section class="section">
+    <p class="prose">Go to the <a href="/">home page</a> or see the <a href="/products/">products</a>.</p>
+  </section>
+</Base>
