@@ -1,0 +1,16 @@
+---
+import type { Family } from '../lib/catalog';
+import AirlockFigure from './figures/AirlockFigure.astro';
+import LessonFigure from './figures/LessonFigure.astro';
+import PageFigure from './figures/PageFigure.astro';
+
+interface Props {
+  family: Family;
+}
+
+const { family } = Astro.props;
+---
+
+{family.entry.id === 'pii-airlock' && <AirlockFigure />}
+{family.entry.id === 'markdown-pdf-export' && <PageFigure />}
+{family.entry.id === 'vitepress-plugins' && <LessonFigure tools={family.tools} />}

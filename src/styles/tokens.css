@@ -1,53 +1,57 @@
 @font-face {
-  font-family: 'Montserrat';
-  src: url('../../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2') format('woff2');
+  font-family: 'Archivo';
+  src: url('../../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2') format('woff2');
   font-weight: 100 900;
+  font-stretch: 62% 125%;
   font-display: swap;
 }
 @font-face {
-  font-family: 'Figtree';
-  src: url('../../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2') format('woff2');
-  font-weight: 300 900;
+  font-family: 'IBM Plex Mono';
+  src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  font-weight: 400;
   font-display: swap;
 }
 @font-face {
-  font-family: 'JetBrains Mono';
-  src: url('../../node_modules/@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 800;
+  font-family: 'IBM Plex Mono';
+  src: url('../../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-600-normal.woff2') format('woff2');
+  font-weight: 600;
   font-display: swap;
 }
 
 :root {
   color-scheme: light dark;
 
-  /* Follow the theme */
-  --bg: light-dark(#f6f6f7, #06131b);
-  --surface: light-dark(#ffffff, #0a1d27);
-  --text: light-dark(#06131b, #f6f6f7);
-  --muted: light-dark(#4a6472, #9fb8c4);
-  --line: light-dark(#d5dde2, #1a3748);
-  --line-strong: light-dark(#6b8593, #4f7d96);
+  /* Drafting paper by day, the banner's navy by night */
+  --paper: light-dark(#eef0eb, #06131b);
+  --sheet: light-dark(#f8f9f6, #0a1d27);
+  --ink: light-dark(#06131b, #eef0eb);
+  --ink-soft: light-dark(#46555c, #9fb8c4);
+  --rule: light-dark(#c3cbc4, #1f3b4a);
+  --frame: light-dark(#06131b, #6f8c99);
   --accent: light-dark(#007a45, #05c36c);
-  --code-bg: light-dark(#e9eef1, #06131b);
 
-  /* The masthead and the contribute panel keep the banner's navy in both themes */
+  /* One quiet colour per product family */
+  --airlock: light-dark(#0a6660, #5fd0c5);
+  --press: light-dark(#2e4f86, #93b4ea);
+  --lesson: light-dark(#5a47b0, #b5a8f2);
+
+  /* Fixed: the header band and the PII Airlock sheet stay dark in both themes */
   --navy: #06131b;
   --navy-teal: #0c272b;
-  --on-navy: #f6f6f7;
-  --on-navy-muted: #9fb8c4;
-  --on-navy-line: #4f7d96;
+  --on-navy: #eef0eb;
+  --on-navy-soft: #9fb8c4;
+  --on-navy-rule: #2f5260;
   --green: #05c36c;
   --mint: #00e59c;
 
-  --font-display: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
-  --font-text: 'Figtree', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, Menlo, Consolas, monospace;
+  --font-sans: 'Archivo', 'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, Menlo, Consolas, monospace;
 
-  --page-width: 72rem;
-  --gutter: 1.5rem;
-  --radius-card: 16px;
-  --radius-panel: 20px;
-  --radius-code: 8px;
+  --page-width: 80rem;
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+
+  /* The chamfer: the 45° cut of the T in the logo, at the bottom-right corner */
+  --cut: 14px;
 }
 
 :root[data-theme='light'] {

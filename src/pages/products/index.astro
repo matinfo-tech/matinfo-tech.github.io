@@ -1,54 +1,31 @@
 ---
-import { getCollection } from 'astro:content';
 import Contribute from '../../components/Contribute.astro';
+import FamilySheet from '../../components/FamilySheet.astro';
 import PageTitle from '../../components/PageTitle.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import Register from '../../components/Register.astro';
 import Base from '../../layouts/Base.astro';
+import { getCatalog } from '../../lib/catalog';
 
-const families = (await getCollection('families')).sort((a, b) => a.data.order - b.data.order);
-const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
-const lead = 'Every tool is open source. Each card links to the repository, the docs and the places to install it from.';
+const catalog = await getCatalog();
+const toolCount = catalog.reduce((count, family) => count + family.tools.length, 0);
+const lead = `${toolCount} open-source tools in ${catalog.length} families. Each one is a public repository: read the source, install it from where it is published, or contribute.`;
 ---
 
-<Base title="Products" description={`The open-source tools of Matinfo Tech, in three families. ${lead}`}>
-  <PageTitle slot="mast" title="Products" lead={lead} />
+<Base title="Products" description={`The open-source tools of Matinfo Tech. ${lead}`}>
+  <PageTitle title="Products" lead={lead}>
+    <div class="register">
+      <Register catalog={catalog} linkTo="page" />
+    </div>
+  </PageTitle>
 
-  {
-    families.map((family) => (
-      <section class="section" aria-labelledby={`${family.id}-title`}>
-        <h2 id={`${family.id}-title`}>
-          <a href={`/products/${family.id}/`}>{family.data.name}</a>
-        </h2>
-        <p class="pitch">{family.data.pitch}</p>
-        <div class="cards">
-          {projects
-            .filter((project) => project.data.family.id === family.id)
-            .map((project) => (
-              <ProjectCard project={project} />
-            ))}
-        </div>
-      </section>
-    ))
-  }
+  {catalog.map((family) => <FamilySheet family={family} />)}
 
   <Contribute />
 </Base>
 
 <style>
-  .section > h2 {
-    margin-bottom: 0.75rem;
-  }
-  h2 a {
-    color: var(--text);
-    text-decoration-color: var(--accent);
-    text-decoration-thickness: 2px;
-  }
-  h2 a:hover {
-    color: var(--accent);
-  }
-  .pitch {
-    max-width: 42rem;
-    margin-bottom: 2rem;
-    color: var(--muted);
+  .register {
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    max-width: 60rem;
   }
 </style>

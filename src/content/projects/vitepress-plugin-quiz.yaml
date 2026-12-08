@@ -1,4 +1,5 @@
 name: vitepress-plugin-quiz
+form: 'VitePress plugin, :::quiz block'
 family: vitepress-plugins
 pitch: Adds interactive quizzes to your Markdown pages with a simple quiz block. Single choice, multiple choice, fill in the blank and association questions.
 install: npm install @matinfo/vitepress-plugin-quiz

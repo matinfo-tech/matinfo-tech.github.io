@@ -1,4 +1,5 @@
 name: Markdown PDF Export for Zed
+form: 'Zed extension'
 family: markdown-pdf-export
 pitch: Export Markdown to PDF from Zed's Agent, with your header, footer, page numbers and logo.
 install: npx -y markdown-pdf-export setup zed

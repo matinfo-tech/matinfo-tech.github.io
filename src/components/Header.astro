@@ -83,8 +83,9 @@ const links = [
     display: flex;
     align-items: center;
     gap: 0.85rem;
-    font: 700 1.625rem var(--font-display);
-    letter-spacing: -0.01em;
+    font: 750 1.5rem var(--font-sans);
+    font-stretch: 118%;
+    letter-spacing: -0.015em;
     color: var(--on-navy);
     text-decoration: none;
     white-space: nowrap;
@@ -99,8 +100,10 @@ const links = [
   .nav {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.75rem;
     font-size: 0.9375rem;
+    font-weight: 600;
+    font-stretch: 108%;
   }
   .nav a {
     color: var(--on-navy);
@@ -111,7 +114,7 @@ const links = [
     color: var(--mint);
   }
   .nav a[aria-current='page'] {
-    box-shadow: 0 2px 0 var(--green);
+    box-shadow: 0 3px 0 var(--green);
   }
   .nav .icon-button {
     display: grid;
@@ -119,7 +122,6 @@ const links = [
     width: 2.375rem;
     height: 2.375rem;
     padding: 0;
-    border-radius: 50%;
     color: var(--on-navy);
   }
   .nav .icon-button + .icon-button {
@@ -167,7 +169,7 @@ const links = [
   @media (max-width: 640px) {
     .brand {
       gap: 0.6rem;
-      font-size: 1.25rem;
+      font-size: 1.1875rem;
     }
     .brand img {
       width: 44px;

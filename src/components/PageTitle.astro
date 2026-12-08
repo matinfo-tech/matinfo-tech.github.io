@@ -7,31 +7,18 @@ interface Props {
 const { title, lead } = Astro.props;
 ---
 
-<div class="page-title">
+<div class="wrap page-title">
   <slot name="before" />
-  <h1>{title}</h1>
-  {lead && <p>{lead}</p>}
+  <h1 class="display">{title}</h1>
+  {lead && <p class="lead">{lead}</p>}
+  <slot />
 </div>
 
 <style>
   .page-title {
-    max-width: 46rem;
-    padding: 3.5rem 0 4.5rem;
+    padding-block: clamp(3rem, 8vw, 6rem) clamp(2.5rem, 6vw, 4.5rem);
   }
-  h1 {
-    font-size: clamp(2rem, 4.4vw, 3.25rem);
-    line-height: 1.1;
-    letter-spacing: -0.02em;
-  }
-  p {
-    margin-top: 1.25rem;
-    font-size: 1.1875rem;
-    color: var(--on-navy-muted);
-  }
-
-  @media (max-width: 900px) {
-    .page-title {
-      padding: 2rem 0 3rem;
-    }
+  .lead {
+    margin-top: clamp(1.25rem, 2.5vw, 2rem);
   }
 </style>

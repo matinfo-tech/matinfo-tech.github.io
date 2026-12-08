@@ -9,13 +9,12 @@
     "lighthouse": "^13.7.0",
     "playwright": "1.65.2",
     "sharp": "^0.35.6",
-    "typescript": "^7.0.2"
+    "typescript": "^6.0.3"
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "astro": "^7.4.14"
   },
   "engines": {
@@ -29,6 +28,6 @@
     "lighthouse": "node scripts/lighthouse.mjs",
     "icons": "node scripts/make-icons.mjs",
     "og": "node scripts/make-og.mjs",
-    "contours": "node scripts/make-contours.mjs"
+    "banner": "node scripts/make-banner.mjs"
   }
 }
