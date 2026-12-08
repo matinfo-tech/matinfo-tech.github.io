@@ -1,6 +1,6 @@
 ---
 import { statusOf, type Tool } from '../lib/catalog';
-import { getStars } from '../lib/github';
+import { checkRepository } from '../lib/github';
 import { channelLabels } from '../lib/site';
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 
 const { tool, lead = false } = Astro.props;
 const { name, form, pitch, note, repo, docs, license, status, channels } = tool.entry.data;
-const stars = await getStars(repo, license);
+await checkRepository(repo, license);
 const docsLabel = docs?.replace(/^https:\/\//, '').replace(/\/$/, '');
 ---
 
@@ -38,14 +38,6 @@ const docsLabel = docs?.replace(/^https:\/\//, '').replace(/\/$/, '');
       <dt>Licence</dt>
       <dd>{license}</dd>
     </div>
-    {
-      stars ? (
-        <div class="fact">
-          <dt>Stars</dt>
-          <dd>{stars}</dd>
-        </div>
-      ) : null
-    }
   </dl>
 
   <dl class="links">

@@ -25,7 +25,7 @@ npm run preview    # serve dist/
 
 The schema is in `src/content.config.ts`. A wrong entry fails the build.
 
-Star counts are never written in the content. The build reads them from the GitHub API (`src/lib/github.ts`), and checks that each listed repository is public, not archived, and has the license given in its entry. Without network, a local build still passes and shows no counts. In GitHub Actions, a failed request fails the build, so the last good site stays online.
+The build checks each listed repository against the GitHub API (`src/lib/github.ts`): it must be public, not archived, and have the license given in its entry. Without network, a local build skips the check and still passes. In GitHub Actions, a failed request fails the build, so the last good site stays online.
 
 ## Check before publishing
 
@@ -52,7 +52,7 @@ npm run banner -- ../github/profile/assets   # banner.png (2048×768) and banner
 
 ## Deployment
 
-`.github/workflows/deploy.yml` builds the site and deploys it to GitHub Pages on each push to `main`, every Monday (to refresh the star counts), and on manual run.
+`.github/workflows/deploy.yml` builds the site and deploys it to GitHub Pages on each push to `main`, every Monday (to check the repositories again), and on manual run.
 
 GitHub turns off scheduled workflows after 60 days without activity in the repository. If the weekly run stops, start the workflow once by hand from the Actions tab.
 

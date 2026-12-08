@@ -10,7 +10,7 @@ Static site for https://matinfo.tech, deployed to GitHub Pages from `matinfo-tec
 - Tool blocks show no install command: visitors follow the repository, docs and channel links. The `install` field stays in the content entries as data.
 - `src/lib/catalog.ts` orders families and tools and gives them their reference numbers (1, 1.1, 1.2). Use it instead of reading the collections in a page.
 - Content collections in `src/content.config.ts`: `families` (`src/content/families.yaml`) and `projects` (one YAML file per tool in `src/content/projects/`).
-- Star counts come from the GitHub API at build time (`src/lib/github.ts`). Never write a count in the content or the code.
+- At build time `src/lib/github.ts` checks every listed repository against the GitHub API (public, not archived, same licence). The site shows no star counts.
 
 ## Commands
 
@@ -37,7 +37,7 @@ The site borrows the conventions of a technical drawing: a sheet of paper, ink l
 The signature elements:
 
 - **The chamfer.** A 45° cut at the bottom-right corner, taken from the cut ends of the T in the logo. It marks the green button, the family numbers, the reference tag of every tool (solid for the lead tool of a family, outlined for the others) and every framed block: use the `.framed` class from `base.css` for title blocks, files and code figures. The A4 page drawing stays square: it shows a real sheet. Drawn with a `linear-gradient(315deg, transparent …)` background, not `clip-path`, so focus outlines are not clipped. An outlined chamfer is two layered gradients (`border-box` and `padding-box`), since a border cannot follow the cut. No rounded corners anywhere.
-- **Title blocks.** Every tool is a title block (`ToolBlock.astro`): reference number, name, form, pitch, then ruled fields (status, licence, stars) and links (source, docs, install from). The studio title block on the home page and the contact block on About use the same pattern.
+- **Title blocks.** Every tool is a title block (`ToolBlock.astro`): reference number, name, form, pitch, then ruled fields (status, licence) and links (source, docs, install from). The studio title block on the home page and the contact block on About use the same pattern.
 - **Reference numbers.** Families are 1, 2, 3; tools are 1.1, 1.2 and so on, as in a parts list. The same numbers appear in the register (`Register.astro`), the figures and the title blocks.
 - **One figure per family**, drawn from real content: PII Airlock shows the README example crossing the boundary of your machine; Markdown PDF Export draws the A4 portrait page of the front matter example with its 210 × 297 mm dimensions; VitePress plugins shows one Markdown page with the block of each plugin.
 
