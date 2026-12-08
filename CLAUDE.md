@@ -18,6 +18,7 @@ Static site for https://matinfo.tech, deployed to GitHub Pages from `matinfo-tec
 - `npm run verify`: screenshots, axe, links, third-party requests, against `dist/`
 - `npm run lighthouse`: every page must score 95 or more
 - `npm run icons`, `npm run og`: regenerate the files in `public/`
+- `npm run banner -- <dir>`: render the organization profile banner (`.github` repository, `profile/assets/`) from `scripts/banner.html`
 
 Run `build`, `verify` and `lighthouse` after a visual or content change.
 

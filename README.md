@@ -44,6 +44,12 @@ npm run icons   # favicon and app icons, from src/assets/logo.png
 npm run og      # public/og.png, from scripts/og-card.html
 ```
 
+The organization profile banner lives in the `.github` repository. It is drawn from `scripts/banner.html`; render it into a clone of that repository:
+
+```sh
+npm run banner -- ../github/profile/assets   # banner.png (2048×768) and banner_1280.png (1280×532)
+```
+
 ## Deployment
 
 `.github/workflows/deploy.yml` builds the site and deploys it to GitHub Pages on each push to `main`, every Monday (to refresh the star counts), and on manual run.
