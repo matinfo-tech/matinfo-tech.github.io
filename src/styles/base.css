@@ -7,13 +7,15 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: 1.5rem;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font: 400 1.0625rem/1.6 var(--font-text);
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.6 var(--font-sans);
+  font-stretch: 100%;
 }
 
 h1,
@@ -21,29 +23,35 @@ h2,
 h3,
 p,
 ul,
+ol,
 dl,
 dd,
 figure,
-pre {
+pre,
+table {
   margin: 0;
   padding: 0;
 }
 
-ul {
+ul,
+ol {
   list-style: none;
 }
 
 h1,
 h2,
 h3 {
-  font-family: var(--font-display);
   font-weight: 700;
   text-wrap: balance;
 }
 
 a {
   color: var(--accent);
-  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+}
+a:hover {
+  text-decoration-thickness: 2px;
 }
 
 code,
@@ -62,66 +70,118 @@ pre {
   padding: 0 var(--gutter);
 }
 
-.section {
-  padding-top: 5rem;
+/* Type scale: Archivo set wide for display, normal width for reading */
+.display {
+  font-size: clamp(2.75rem, 8.5vw, 6.75rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.95;
+  letter-spacing: -0.025em;
 }
-.section > h2 {
-  font-size: clamp(1.625rem, 3vw, 2.125rem);
-  line-height: 1.2;
-  letter-spacing: -0.015em;
-  margin-bottom: 2rem;
+.title {
+  font-size: clamp(2rem, 4.6vw, 3.25rem);
+  font-stretch: 115%;
+  font-weight: 750;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
 }
-
+.lead {
+  max-width: 38rem;
+  font-size: clamp(1.125rem, 1.6vw, 1.3125rem);
+  line-height: 1.5;
+}
 .prose {
-  max-width: 42rem;
+  max-width: 40rem;
 }
 .prose p + p {
   margin-top: 1rem;
 }
-.prose .muted {
-  color: var(--muted);
+.soft {
+  color: var(--ink-soft);
 }
 
-.cards {
+/* Technical labels: mono, small, sentence case */
+.mono {
+  font-family: var(--font-mono);
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+/* A section opens on a full-width ink line, like the border of a drawing */
+.sheet {
+  border-top: 2px solid var(--frame);
+  padding-block: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+/* Editorial split: the heading in the margin, the content in the body */
+.split {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: 1.5rem clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.split > * {
+  grid-column: 1 / -1;
+}
+@media (min-width: 861px) {
+  .split > :first-child {
+    grid-column: 1 / 5;
+  }
+  .split > :last-child {
+    grid-column: 5 / 13;
+  }
+}
+.split-title {
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
 }
 
-.actions {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 1rem;
+/* Each product family carries its own quiet colour */
+[data-family='pii-airlock'] {
+  --family: var(--airlock);
+}
+[data-family='markdown-pdf-export'] {
+  --family: var(--press);
+}
+[data-family='vitepress-plugins'] {
+  --family: var(--lesson);
 }
 
-/* Buttons are only used on navy backgrounds */
-.btn,
-.btn-ghost {
-  display: inline-block;
-  padding: 0.8rem 1.5rem;
-  border-radius: 999px;
-  text-decoration: none;
+/* The PII Airlock sheet is sealed: dark in both themes, like the inside of the airlock */
+.sealed {
+  color-scheme: dark;
+  --paper: var(--navy-teal);
+  --rule: var(--on-navy-rule);
+  background: var(--paper);
+  color: var(--ink);
 }
+
+/* A framed block: ink border, sheet fill, the chamfer at the bottom-right corner.
+   A border cannot follow the cut, so two backgrounds draw it: the frame colour on the
+   border box, the sheet on the padding box, both cut at 45°. */
+.framed {
+  --leg: 18px;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(315deg, transparent calc(var(--leg) * 0.7071 - 0.62px), var(--sheet) 0) padding-box,
+    linear-gradient(315deg, transparent calc(var(--leg) * 0.7071), var(--frame) 0) border-box;
+}
+
+/* Primary action: solid green, the chamfer cut into the bottom-right corner */
 .btn {
-  background: var(--green);
+  display: inline-block;
+  padding: 0.85rem 1.6rem 0.85rem 1.35rem;
+  background: linear-gradient(315deg, transparent calc(var(--cut) * 0.7071), var(--green) 0);
   color: var(--navy);
   font-weight: 700;
+  font-stretch: 110%;
+  text-decoration: none;
 }
 .btn:hover {
-  background: var(--mint);
-}
-.btn-ghost {
-  border: 1px solid var(--on-navy-line);
-  color: var(--on-navy);
-  font-weight: 600;
-}
-.btn-ghost:hover {
-  border-color: var(--mint);
-}
-.btn:focus-visible,
-.btn-ghost:focus-visible {
-  outline-color: var(--mint);
+  background: linear-gradient(315deg, transparent calc(var(--cut) * 0.7071), var(--mint) 0);
 }
 
 .sr-only {
@@ -139,22 +199,12 @@ pre {
   top: -4rem;
   z-index: 10;
   padding: 0.6rem 1rem;
-  border-radius: 8px;
   background: var(--green);
   color: var(--navy);
   font-weight: 700;
 }
 .skip-link:focus {
   top: 1rem;
-}
-
-@media (max-width: 900px) {
-  .cards {
-    grid-template-columns: 1fr;
-  }
-  .section {
-    padding-top: 3.5rem;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,0 +1,113 @@
+---
+import { familyHref, type Family } from '../lib/catalog';
+import FamilyFigure from './FamilyFigure.astro';
+import SheetNumber from './SheetNumber.astro';
+import ToolBlock from './ToolBlock.astro';
+
+interface Props {
+  family: Family;
+}
+
+const { family } = Astro.props;
+const { id } = family.entry;
+const { name, pitch } = family.entry.data;
+---
+
+<section
+  class:list={['sheet', 'family', { sealed: id === 'pii-airlock' }]}
+  data-family={id}
+  id={id}
+  aria-labelledby={`${id}-title`}
+>
+  <div class="wrap layout">
+    <header class="intro">
+      <SheetNumber pos={family.pos} />
+      <h2 class="title" id={`${id}-title`}>{name}</h2>
+      <p class="pitch">{pitch}</p>
+      <p class="more">
+        <a href={familyHref(family)}>Who it is for, with an example<span class="sr-only">: {name}</span></a>
+      </p>
+    </header>
+    <div class="figure">
+      <FamilyFigure family={family} />
+    </div>
+    <div class="tools">
+      {family.tools.map((tool) => <ToolBlock tool={tool} lead={tool.entry.id === family.entry.data.lead.id} />)}
+    </div>
+  </div>
+</section>
+
+<style>
+  .layout {
+    display: grid;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: clamp(1.25rem, 2.5vw, 2.5rem);
+    row-gap: clamp(2rem, 4vw, 3.5rem);
+  }
+  .title {
+    margin-top: 1.25rem;
+  }
+  .pitch {
+    margin-top: 1rem;
+    max-width: 30rem;
+    font-size: 1.125rem;
+    line-height: 1.5;
+  }
+  .more {
+    margin-top: 1rem;
+    font-weight: 600;
+  }
+  .tools {
+    display: grid;
+    gap: 1.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 721px) {
+    [data-family='pii-airlock'] .tools {
+      grid-template-columns: 7fr 5fr;
+    }
+    [data-family='vitepress-plugins'] .tools {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+  /* Below 1000 px every part takes the full width, in source order. */
+  .layout > * {
+    grid-column: 1 / -1;
+  }
+
+  @media (min-width: 1001px) {
+    /* PII Airlock: intro beside the boundary diagram, the two deliverables below at 7 and 5 columns. */
+    [data-family='pii-airlock'] .intro {
+      grid-column: 1 / 6;
+    }
+    [data-family='pii-airlock'] .figure {
+      grid-column: 6 / 13;
+      align-self: end;
+    }
+
+    /* Markdown PDF Export: the tools stack like pages, the drawing stays in view beside them. */
+    [data-family='markdown-pdf-export'] .intro,
+    [data-family='markdown-pdf-export'] .tools {
+      grid-column: 1 / 6;
+    }
+    [data-family='markdown-pdf-export'] .figure {
+      grid-column: 7 / 13;
+      grid-row: 1 / 3;
+      align-self: start;
+      position: sticky;
+      top: 2rem;
+    }
+
+    /* VitePress plugins: intro in the margin, the shared page and the two plugins side by side. */
+    [data-family='vitepress-plugins'] .intro {
+      grid-column: 1 / 5;
+      grid-row: 1 / 3;
+    }
+    [data-family='vitepress-plugins'] .figure,
+    [data-family='vitepress-plugins'] .tools {
+      grid-column: 5 / 13;
+    }
+  }
+</style>

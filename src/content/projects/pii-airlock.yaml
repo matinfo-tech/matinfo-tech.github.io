@@ -1,4 +1,5 @@
 name: pii-airlock
+form: 'Command line, local gateway, Claude Code hooks'
 family: pii-airlock
 pitch: Python command line, local gateway and Claude Code hooks that keep personal data out of AI requests. Built on Microsoft Presidio.
 install: pipx install pii-airlock

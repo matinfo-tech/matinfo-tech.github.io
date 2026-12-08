@@ -1,0 +1,112 @@
+---
+import { familyHref, statusOf, type Family } from '../lib/catalog';
+
+interface Props {
+  catalog: Family[];
+  /** Link tools to their block on this page (#id) or on their family page. */
+  linkTo: 'page' | 'family';
+}
+
+const { catalog, linkTo } = Astro.props;
+---
+
+<table class="register">
+  <caption class="sr-only">Every tool, by family</caption>
+  <thead>
+    <tr>
+      <th scope="col">Ref.</th>
+      <th scope="col">Tool</th>
+      <th scope="col" class="form">Form</th>
+      <th scope="col">Licence</th>
+      <th scope="col">Status</th>
+    </tr>
+  </thead>
+  {
+    catalog.map((family) => (
+      <tbody data-family={family.entry.id}>
+        <tr class="family">
+          <td class="pos mono">{family.pos}</td>
+          <th scope="rowgroup" colspan="4">
+            <a href={linkTo === 'page' ? `#${family.entry.id}` : familyHref(family)}>{family.entry.data.name}</a>
+          </th>
+        </tr>
+        {family.tools.map((tool) => (
+          <tr>
+            <td class="pos mono">{tool.pos}</td>
+            <th scope="row">
+              <a href={linkTo === 'page' ? `#${tool.entry.id}` : `${familyHref(family)}#${tool.entry.id}`}>
+                {tool.entry.data.name}
+              </a>
+            </th>
+            <td class="form">{tool.entry.data.form}</td>
+            <td class="mono">{tool.entry.data.license}</td>
+            <td>{statusOf(tool)}</td>
+          </tr>
+        ))}
+      </tbody>
+    ))
+  }
+</table>
+
+<style>
+  .register {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.9375rem;
+  }
+  th,
+  td {
+    padding: 0.55rem 1rem 0.55rem 0;
+    text-align: left;
+    vertical-align: baseline;
+  }
+  thead th {
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--frame);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 400;
+  }
+  tbody tr {
+    border-bottom: 1px solid var(--rule);
+  }
+  .pos {
+    width: 3.5rem;
+    color: var(--ink-soft);
+  }
+  .family .pos {
+    color: var(--family);
+    font-weight: 600;
+  }
+  .family th {
+    padding-top: 1.4rem;
+    font-size: 1.1875rem;
+    font-stretch: 112%;
+    font-weight: 750;
+    letter-spacing: -0.01em;
+  }
+  .family td {
+    padding-top: 1.4rem;
+  }
+  .family a {
+    color: var(--ink);
+    text-decoration-color: var(--family);
+    text-decoration-thickness: 2px;
+  }
+  tbody th[scope='row'] {
+    font-weight: 600;
+  }
+  .form {
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 720px) {
+    .form {
+      display: none;
+    }
+    .pos {
+      width: 2.75rem;
+    }
+  }
+</style>

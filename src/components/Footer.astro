@@ -1,58 +1,98 @@
 ---
-import { getCollection } from 'astro:content';
+import { familyHref, getCatalog } from '../lib/catalog';
 import { site } from '../lib/site';
 
-const families = (await getCollection('families')).sort((a, b) => a.data.order - b.data.order);
+const catalog = await getCatalog();
+const year = new Date().getFullYear();
 ---
 
-<footer class="wrap">
-  <nav class="links" aria-label="Footer">
-    {families.map((family) => <a href={`/products/${family.id}/`}>{family.data.name}</a>)}
-    <a href="/about/">About</a>
-    <a href={site.github}>GitHub</a>
-    <a href={`mailto:${site.email}`}>{site.email}</a>
-  </nav>
-  <div class="legal">
-    <p>{site.identity}. © {site.name}</p>
-    <p>This site uses no cookies, no analytics and no third-party requests.</p>
+<footer class="footer">
+  <div class="wrap">
+    <div class="block">
+      <div class="studio">
+        <p class="name">{site.name}</p>
+        <p class="soft">{site.identity}</p>
+      </div>
+      <nav class="col" aria-labelledby="footer-products">
+        <p class="label" id="footer-products">Products</p>
+        <ul>
+          {
+            catalog.map((family) => (
+              <li>
+                <a href={familyHref(family)}>{family.entry.data.name}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <nav class="col" aria-labelledby="footer-studio">
+        <p class="label" id="footer-studio">Studio</p>
+        <ul>
+          <li><a href="/about/">About</a></li>
+          <li><a href={site.github}>GitHub</a></li>
+          <li><a href={`mailto:${site.email}`}>{site.email}</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="legal">
+      <p>This site uses no cookies, no analytics and no third-party requests.</p>
+      <p>© {year} {site.name}</p>
+    </div>
   </div>
 </footer>
 
 <style>
-  footer {
-    margin-top: 5rem;
-    padding-top: 2rem;
-    padding-bottom: 3rem;
-    font-size: 0.875rem;
-    color: var(--muted);
+  .footer {
+    border-top: 2px solid var(--frame);
+    padding-block: 2.5rem 2rem;
+    font-size: 0.9375rem;
   }
-  .links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.75rem;
-    padding-bottom: 1.5rem;
-    border-bottom: 1px solid var(--line);
+  .block {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 2rem;
   }
-  .links a {
-    color: var(--text);
-    text-decoration: none;
-    padding: 0.25rem 0;
+  .name {
+    font-size: 1.25rem;
+    font-stretch: 118%;
+    font-weight: 750;
   }
-  .links a:hover {
+  .label {
+    margin-bottom: 0.5rem;
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .col li + li {
+    margin-top: 0.3rem;
+  }
+  .col a {
+    color: var(--ink);
+    text-decoration-color: var(--rule);
+  }
+  .col a:hover {
     color: var(--accent);
-    text-decoration: underline;
+    text-decoration-color: currentColor;
   }
   .legal {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     gap: 0.5rem 2rem;
-    padding-top: 1.5rem;
+    margin-top: 2.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
   }
 
-  @media (max-width: 900px) {
-    footer {
-      margin-top: 3.5rem;
+  @media (max-width: 720px) {
+    .block {
+      grid-template-columns: 1fr 1fr;
+    }
+    .studio {
+      grid-column: 1 / -1;
     }
   }
 </style>

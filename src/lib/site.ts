@@ -29,9 +29,3 @@ export const channelLabels = {
   openvsx: 'Open VSX',
   homebrew: 'Homebrew',
 } as const;
-
-export const statusLabels = {
-  stable: null,
-  beta: 'Beta',
-  'source-only': 'Build from source',
-} as const;

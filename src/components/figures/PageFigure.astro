@@ -1,0 +1,212 @@
+---
+// The front matter example of the family (A4 portrait, footer "Draft, page {page}"), drawn as the page it produces.
+const textLines = [92, 100, 96, 61, 0, 100, 88, 97, 74, 0, 94, 100, 83, 52, 0, 97, 100, 90, 68, 0, 100, 72];
+---
+
+<figure class="press">
+  <div class="drawing">
+    <div class="dim dim-x" aria-hidden="true"><i></i><span class="mono">210 mm</span><i></i></div>
+    <div class="dim dim-y" aria-hidden="true"><i></i><span class="mono">297 mm</span><i></i></div>
+
+    <div class="page" role="img" aria-label="An A4 portrait page with a logo and the title Quarterly report in the header, text, and the footer Draft, page 1.">
+      <div class="page-head">
+        <span class="logo"></span>
+        <span class="doc-title">Quarterly report</span>
+        <span class="author">Jane Smith</span>
+      </div>
+      <div class="page-text">
+        {textLines.map((width) => <span style={`width: ${width}%`}></span>)}
+      </div>
+      <div class="page-foot">Draft, page 1</div>
+    </div>
+
+    <ul class="callouts mono">
+      <li class="c-head">Header and logo</li>
+      <li class="c-text">Your Markdown</li>
+      <li class="c-foot">Footer with the page number</li>
+    </ul>
+  </div>
+  <figcaption>The page set by the front matter example: A4 portrait, your logo and title in the header, a footer with the page number.</figcaption>
+</figure>
+
+<style>
+  .drawing {
+    display: grid;
+    grid-template-columns: 2rem minmax(0, 22rem) 10.5rem;
+    grid-template-rows: 2rem auto;
+    grid-template-areas:
+      '. x .'
+      'y page notes';
+  }
+
+  /* Dimension lines with oblique ticks, as on an architect's drawing */
+  .dim {
+    position: relative;
+    display: grid;
+    place-items: center;
+    color: var(--ink-soft);
+  }
+  .dim::before {
+    content: '';
+    position: absolute;
+    background: currentColor;
+  }
+  .dim span {
+    position: relative;
+    padding: 0 0.5rem;
+    background: var(--paper);
+    font-size: 0.75rem;
+  }
+  .dim i {
+    position: absolute;
+    width: 1px;
+    height: 11px;
+    background: currentColor;
+    transform: rotate(45deg);
+  }
+  .dim-x {
+    grid-area: x;
+  }
+  .dim-x::before {
+    inset: 50% 0 auto;
+    height: 1px;
+  }
+  .dim-x i {
+    top: calc(50% - 5px);
+  }
+  .dim-x i:first-child {
+    left: -1px;
+  }
+  .dim-x i:last-child {
+    right: -1px;
+  }
+  .dim-y {
+    grid-area: y;
+  }
+  .dim-y::before {
+    inset: 0 auto 0 50%;
+    width: 1px;
+  }
+  .dim-y i {
+    left: calc(50% - 0.5px);
+  }
+  .dim-y i:first-child {
+    top: -5px;
+  }
+  .dim-y i:last-child {
+    bottom: -5px;
+  }
+  .dim-y span {
+    padding: 0.5rem 0;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+  }
+
+  /* The page scales as a whole: its contents are sized in container units. */
+  .page {
+    grid-area: page;
+    position: relative;
+    container-type: inline-size;
+    aspect-ratio: 210 / 297;
+    border: 1.5px solid var(--frame);
+    background: var(--sheet);
+  }
+  .page-head {
+    display: flex;
+    align-items: center;
+    gap: 3cqi;
+    margin: 0 7cqi;
+    padding: 7cqi 0 3.2cqi;
+    border-bottom: 0.5cqi solid var(--ink);
+  }
+  .logo {
+    width: 7.5cqi;
+    height: 7.5cqi;
+    background: linear-gradient(315deg, transparent 1.8cqi, var(--family) 0);
+  }
+  .doc-title {
+    font-size: 5cqi;
+    font-stretch: 112%;
+    font-weight: 750;
+    line-height: 1;
+  }
+  .author {
+    margin-left: auto;
+    color: var(--ink-soft);
+    font-size: 3.2cqi;
+  }
+  .page-text {
+    display: grid;
+    gap: 3.1cqi;
+    margin: 6cqi 7cqi 0;
+  }
+  .page-text span {
+    height: 1.6cqi;
+    background: var(--rule);
+  }
+  .page-foot {
+    position: absolute;
+    inset: auto 7cqi 0;
+    padding: 2.2cqi 0 4.5cqi;
+    border-top: 0.35cqi solid var(--rule);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 3cqi;
+    text-align: center;
+  }
+
+  /* Callouts sit in the margin, each with a leader line back to the page edge. */
+  .callouts {
+    grid-area: notes;
+    position: relative;
+    color: var(--ink-soft);
+    font-size: 0.75rem;
+    line-height: 1.3;
+  }
+  .callouts li {
+    position: absolute;
+    left: 0;
+    right: 0;
+    padding-left: 1.6rem;
+    transform: translateY(-50%);
+  }
+  .callouts li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 50%;
+    width: 1.1rem;
+    border-top: 1px solid var(--family);
+  }
+  .c-head {
+    top: 7.5%;
+  }
+  .c-text {
+    top: 45%;
+  }
+  .c-foot {
+    top: 95%;
+  }
+
+  figcaption {
+    max-width: 40rem;
+    margin: 1rem 0 0 2rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 560px) {
+    .drawing {
+      grid-template-columns: 1.5rem minmax(0, 1fr) 6.5rem;
+    }
+    .callouts li {
+      padding-left: 0.9rem;
+    }
+    .callouts li::before {
+      width: 0.6rem;
+    }
+    figcaption {
+      margin-left: 0;
+    }
+  }
+</style>

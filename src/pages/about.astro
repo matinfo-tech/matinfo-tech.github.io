@@ -8,55 +8,63 @@ const lead = 'Independent software engineering focused on developer tools, priva
 ---
 
 <Base title="About" description={`Who is behind Matinfo Tech, and how to get in touch. ${lead}`}>
-  <PageTitle slot="mast" title="About Matinfo Tech" lead={lead} />
+  <PageTitle title="About Matinfo Tech" lead={lead} />
 
-  <section class="section" aria-labelledby="what-title">
-    <h2 id="what-title">What we build</h2>
-    <div class="prose">
-      <p>
-        Matinfo Tech is an independent software engineering group in Switzerland. It develops practical software,
-        tools and open-source projects designed to solve real-world engineering challenges.
-      </p>
-      <p>
-        The work covers three areas: developer tools and productivity, AI with privacy and security, and web
-        engineering and documentation. The <a href="/products/">products page</a> lists every tool.
-      </p>
+  <section class="sheet" aria-labelledby="what-title">
+    <div class="wrap split">
+      <h2 class="split-title" id="what-title">What we build</h2>
+      <div class="prose">
+        <p>
+          Matinfo Tech is an independent software engineering group in Switzerland. It develops practical software,
+          tools and open-source projects designed to solve real-world engineering challenges.
+        </p>
+        <p>
+          The work covers three areas: developer tools and productivity, AI with privacy and security, and web
+          engineering and documentation. The <a href="/products/">products page</a> lists every tool.
+        </p>
+      </div>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="contact-title">
-    <h2 id="contact-title">Contact</h2>
-    <dl class="contact">
+  <section class="sheet" aria-labelledby="contact-title">
+    <div class="wrap split">
+      <h2 class="split-title" id="contact-title">Contact</h2>
       <div>
-        <dt>Email</dt>
-        <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      <dl class="contact framed">
+        <div>
+          <dt>Email</dt>
+          <dd><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+        </div>
+        <div>
+          <dt>GitHub</dt>
+          <dd><a href={site.github}>github.com/matinfo-tech</a></dd>
+        </div>
+        <div>
+          <dt>Location</dt>
+          <dd>Switzerland</dd>
+        </div>
+      </dl>
+      <p class="hint">
+        For a bug or a feature request, open an issue in the repository of the tool. For a question, an idea or a
+        collaboration, write to the email address.
+      </p>
       </div>
-      <div>
-        <dt>GitHub</dt>
-        <dd><a href={site.github}>github.com/matinfo-tech</a></dd>
-      </div>
-      <div>
-        <dt>Location</dt>
-        <dd>Switzerland</dd>
-      </div>
-    </dl>
-    <p class="hint">
-      For a bug or a feature request, open an issue in the repository of the tool. For a question, an idea or a
-      collaboration, write to the email address.
-    </p>
+    </div>
   </section>
 
-  <section class="section" aria-labelledby="site-title">
-    <h2 id="site-title">This site and your data</h2>
-    <div class="prose">
-      <p>This site uses no cookies and no analytics, and it loads nothing from other servers. Fonts are served from this domain.</p>
-      <p>
-        If you use the theme button, your browser stores that choice on your device. It is not sent anywhere.
-      </p>
-      <p class="muted">
-        The site is hosted on GitHub Pages. As with any web host, GitHub receives your IP address when you load a
-        page.
-      </p>
+  <section class="sheet" aria-labelledby="site-title">
+    <div class="wrap split">
+      <h2 class="split-title" id="site-title">This site and your data</h2>
+      <div class="prose">
+        <p>This site uses no cookies and no analytics, and it loads nothing from other servers. Fonts are served from this domain.</p>
+        <p>
+          If you use the theme button, your browser stores that choice on your device. It is not sent anywhere.
+        </p>
+        <p class="soft">
+          The site is hosted on GitHub Pages. As with any web host, GitHub receives your IP address when you load a
+          page.
+        </p>
+      </div>
     </div>
   </section>
 
@@ -64,34 +72,43 @@ const lead = 'Independent software engineering focused on developer tools, priva
 </Base>
 
 <style>
+  /* Contact as a title block */
   .contact {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.5rem;
-    max-width: 48rem;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
   .contact div {
-    padding-top: 1rem;
-    border-top: 3px solid var(--accent);
+    padding: 0.75rem 1.1rem 0.9rem;
+  }
+  .contact div + div {
+    border-left: 1px solid var(--rule);
   }
   dt {
-    font-size: 0.9375rem;
-    color: var(--muted);
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
   }
   dd {
-    margin-top: 0.25rem;
+    margin-top: 0.2rem;
     font-weight: 600;
     overflow-wrap: anywhere;
   }
   .hint {
-    max-width: 42rem;
-    margin-top: 1.75rem;
-    color: var(--muted);
+    max-width: 40rem;
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .prose .soft {
+    color: var(--ink-soft);
   }
 
   @media (max-width: 640px) {
     .contact {
       grid-template-columns: 1fr;
+    }
+    .contact div + div {
+      border-left: 0;
+      border-top: 1px solid var(--rule);
     }
   }
 </style>

@@ -1,0 +1,25 @@
+---
+// The reference number of a product family, in a block chamfered like the T of the logo.
+interface Props {
+  pos: string;
+}
+
+const { pos } = Astro.props;
+---
+
+<p class="sheet-no"><span class="sr-only">Family </span>{pos}</p>
+
+<style>
+  .sheet-no {
+    display: inline-grid;
+    place-items: center;
+    width: 3.75rem;
+    height: 3.75rem;
+    background: linear-gradient(315deg, transparent calc(var(--cut) * 0.7071), var(--family, var(--ink)) 0);
+    color: var(--paper);
+    font-size: 2rem;
+    font-stretch: 125%;
+    font-weight: 800;
+    line-height: 1;
+  }
+</style>

@@ -1,99 +1,112 @@
 ---
-import { getCollection, getEntry, type CollectionEntry } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Contribute from '../../components/Contribute.astro';
+import FamilyFigure from '../../components/FamilyFigure.astro';
 import PageTitle from '../../components/PageTitle.astro';
-import ProjectCard from '../../components/ProjectCard.astro';
+import SheetNumber from '../../components/SheetNumber.astro';
+import ToolBlock from '../../components/ToolBlock.astro';
 import Base from '../../layouts/Base.astro';
-
-interface Props {
-  family: CollectionEntry<'families'>;
-}
+import { getFamily } from '../../lib/catalog';
 
 export const getStaticPaths = (async () => {
   const families = await getCollection('families');
-  return families.map((family) => ({ params: { family: family.id }, props: { family } }));
+  return families.map((family) => ({ params: { family: family.id } }));
 }) satisfies GetStaticPaths;
 
-const { family } = Astro.props;
-const { name, pitch, audience, example, notes } = family.data;
-const projects = (await getCollection('projects', (project) => project.data.family.id === family.id)).sort(
-  (a, b) => a.data.order - b.data.order,
-);
-const lead = await getEntry(family.data.lead);
+const family = await getFamily(Astro.params.family);
+const { id } = family.entry;
+const { name, pitch, audience, example, notes } = family.entry.data;
+const lead = await getEntry(family.entry.data.lead);
 ---
 
 <Base title={name} description={pitch}>
-  <PageTitle slot="mast" title={name} lead={pitch}>
-    <p class="crumb" slot="before"><a href="/products/">Products</a></p>
-  </PageTitle>
+  <div data-family={id}>
+    <PageTitle title={name} lead={pitch}>
+      <div class="crumb" slot="before">
+        <SheetNumber pos={family.pos} />
+        <a href="/products/">All products</a>
+      </div>
+    </PageTitle>
 
-  <section class="section" aria-labelledby="audience-title">
-    <h2 id="audience-title">Who it is for</h2>
-    <div class="prose">
-      <p>{audience}</p>
-      {notes.map((note) => <p class="muted">{note}</p>)}
-    </div>
-  </section>
+    <section class="sheet" aria-labelledby="audience-title">
+      <div class="wrap split">
+        <h2 class="split-title" id="audience-title">Who it is for</h2>
+        <div class="prose">
+          <p class="lead">{audience}</p>
+          {notes.map((note) => <p class="soft">{note}</p>)}
+        </div>
+      </div>
+    </section>
 
-  <section class="section" aria-labelledby="tools-title">
-    <h2 id="tools-title">Tools</h2>
-    <div class="cards">
-      {projects.map((project) => <ProjectCard project={project} />)}
-    </div>
-  </section>
+    <section class:list={['sheet', { sealed: id === 'pii-airlock' }]} aria-labelledby="how-title">
+      <div class="wrap split">
+        <h2 class="split-title" id="how-title">How it works</h2>
+        <FamilyFigure family={family} />
+      </div>
+    </section>
 
-  <section class="section" aria-labelledby="example-title">
-    <h2 id="example-title">Example</h2>
-    <figure class="example">
-      <figcaption>{example.caption}</figcaption>
-      <pre tabindex="0"><code>{example.code.trimEnd()}</code></pre>
-    </figure>
-    {
-      lead.data.docs && (
-        <p class="more">
-          More examples are in the <a href={lead.data.docs}>{lead.data.name} documentation</a>.
-        </p>
-      )
-    }
-  </section>
+    <section class="sheet" aria-labelledby="tools-title">
+      <div class="wrap split">
+        <h2 class="split-title" id="tools-title">Tools</h2>
+        <div class="tools">
+          {family.tools.map((tool) => <ToolBlock tool={tool} lead={tool.entry.id === family.entry.data.lead.id} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="sheet" aria-labelledby="example-title">
+      <div class="wrap split">
+        <h2 class="split-title" id="example-title">Example</h2>
+        <div>
+          <figure class="example framed">
+            <figcaption class="mono">{example.caption}</figcaption>
+            <pre tabindex="0"><code>{example.code.trimEnd()}</code></pre>
+          </figure>
+          {
+            lead?.data.docs && (
+              <p class="more">
+                More examples are in the <a href={lead.data.docs}>{lead.data.name} documentation</a>.
+              </p>
+            )
+          }
+        </div>
+      </div>
+    </section>
+  </div>
 
   <Contribute />
 </Base>
 
 <style>
   .crumb {
-    margin-bottom: 0.75rem;
-    font-size: 0.9375rem;
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+    margin-bottom: 1.75rem;
+    font-weight: 600;
   }
-  .crumb a {
-    color: var(--on-navy-muted);
+  .prose .soft {
+    margin-top: 1rem;
   }
-  .crumb a:hover {
-    color: var(--mint);
-  }
-  .crumb a:focus-visible {
-    outline-color: var(--mint);
+  .tools {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr));
+    gap: 1.5rem;
+    align-items: start;
   }
   .example {
-    max-width: 48rem;
   }
   figcaption {
-    margin-bottom: 0.75rem;
-    color: var(--muted);
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
   }
   pre {
     overflow-x: auto;
-    padding: 1.25rem 1.5rem;
-    border-radius: 12px;
-    border: 1px solid #1a3748;
-    background: var(--navy);
-    color: var(--on-navy);
+    padding: 1rem 1.25rem 1.25rem;
     font-size: 0.8125rem;
-    line-height: 1.7;
-  }
-  pre:focus-visible {
-    outline-color: var(--accent);
+    line-height: 1.75;
   }
   .more {
     margin-top: 1.25rem;

@@ -1,0 +1,141 @@
+---
+import type { Tool } from '../../lib/catalog';
+
+interface Props {
+  tools: Tool[];
+}
+
+// Syntax from the README of each plugin. Both add a ::: block to the same Markdown page.
+const sources: Record<string, string[]> = {
+  'vitepress-plugin-quiz': [
+    ':::quiz',
+    'question: What does CSS stand for?',
+    'answer: Computer Style Sheets',
+    'answer-correct: Cascading Style Sheets',
+    'answer: Creative Style Sheets',
+    ':::',
+  ],
+  'vitepress-plugin-exercices-form': [':::answer-box', ':::'],
+};
+const prose: Record<string, string[]> = {
+  'vitepress-plugin-quiz': ['## Question 1', ''],
+  'vitepress-plugin-exercices-form': ['## Question 2', '', 'What is the capital of Switzerland?', ''],
+};
+
+const { tools } = Astro.props;
+let number = 0;
+const lines = tools.flatMap((tool, index) => {
+  const before = (prose[tool.entry.id] ?? []).map((text) => ({ text, tool: undefined, first: false }));
+  const block = (sources[tool.entry.id] ?? []).map((text, line) => ({ text, tool, first: line === 0 }));
+  const gap = index < tools.length - 1 ? [{ text: '', tool: undefined, first: false }] : [];
+  return [...before, ...block, ...gap];
+}).map((line) => ({ ...line, number: ++number }));
+---
+
+<figure class="lesson">
+  <div class="file framed">
+    <p class="path mono">docs/lesson.md</p>
+    <div class="listing mono" tabindex="0" role="region" aria-label="Markdown source of a lesson page">
+      {
+        lines.map((line) => (
+          <div class="row" data-variant={line.tool ? tools.indexOf(line.tool) + 1 : undefined}>
+            {line.first && line.tool && (
+              <span class="callout">
+                {line.tool.pos} {line.tool.entry.data.name}
+              </span>
+            )}
+            <span class="no" aria-hidden="true">{line.number}</span>
+            <code>{line.text}</code>
+          </div>
+        ))
+      }
+    </div>
+  </div>
+  <figcaption>One Markdown page, both plugins: each adds its own <code>:::</code> block.</figcaption>
+</figure>
+
+<style>
+  .file {
+  }
+  .path {
+    padding: 0.55rem 1rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--ink-soft);
+  }
+  .listing {
+    overflow-x: auto;
+    padding: 0.75rem 0;
+    font-size: 0.8125rem;
+    line-height: 1.75;
+  }
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 3rem minmax(max-content, 1fr) 21rem;
+    grid-template-areas: 'no code callout';
+    align-items: start;
+  }
+  .no {
+    grid-area: no;
+    padding-right: 1rem;
+    color: var(--ink-soft);
+    text-align: right;
+    user-select: none;
+  }
+  .row code {
+    grid-area: code;
+    min-height: 1.75em;
+    padding-left: 0.85rem;
+    border-left: 3px solid transparent;
+    white-space: pre;
+    font-family: inherit;
+  }
+
+  /* Each plugin keeps its own mark: a solid bar for the first, a hatched bar for the second. */
+  .row[data-variant] code {
+    border-left-color: var(--family);
+  }
+  .row[data-variant='2'] code {
+    border-image: repeating-linear-gradient(180deg, var(--family) 0 3px, transparent 3px 6px) 1;
+  }
+  .callout {
+    grid-area: callout;
+    white-space: nowrap;
+    padding: 0 1rem 0 1.75rem;
+    color: var(--family);
+    font-weight: 600;
+    position: relative;
+  }
+  .callout::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.85em;
+    width: 1.25rem;
+    border-top: 1px solid var(--family);
+  }
+
+  figcaption {
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+  figcaption code {
+    font-size: 0.875em;
+  }
+
+  @media (max-width: 860px) {
+    .row {
+      grid-template-columns: 2.5rem minmax(max-content, 1fr);
+      grid-template-areas:
+        'callout callout'
+        'no code';
+    }
+    .callout {
+      padding: 0.6rem 1rem 0.1rem 2.5rem;
+    }
+    .callout::before {
+      display: none;
+    }
+  }
+</style>

@@ -1,0 +1,225 @@
+---
+import { statusOf, type Tool } from '../lib/catalog';
+import { getStars } from '../lib/github';
+import { channelLabels } from '../lib/site';
+
+interface Props {
+  tool: Tool;
+  /** The lead tool of its family gets a solid reference tag, the others an outlined one. */
+  lead?: boolean;
+}
+
+const { tool, lead = false } = Astro.props;
+const { name, form, pitch, note, repo, docs, license, status, channels } = tool.entry.data;
+const stars = await getStars(repo, license);
+const docsLabel = docs?.replace(/^https:\/\//, '').replace(/\/$/, '');
+---
+
+<article class="tool framed" id={tool.entry.id} aria-labelledby={`${tool.entry.id}-name`}>
+  <header class="head">
+    <span class:list={['pos', 'mono', { lead }]} title="Reference number">{tool.pos}</span>
+    <div>
+      <h3 class="name" id={`${tool.entry.id}-name`}>{name}</h3>
+      <p class="form mono">{form}</p>
+    </div>
+  </header>
+
+  <div class="body">
+    <p>{pitch}</p>
+    {note && <p class="note">{note}</p>}
+  </div>
+
+  <dl class="facts">
+    <div class="fact" data-status={status}>
+      <dt>Status</dt>
+      <dd>{statusOf(tool)}</dd>
+    </div>
+    <div class="fact">
+      <dt>Licence</dt>
+      <dd>{license}</dd>
+    </div>
+    {
+      stars ? (
+        <div class="fact">
+          <dt>Stars</dt>
+          <dd>{stars}</dd>
+        </div>
+      ) : null
+    }
+  </dl>
+
+  <dl class="links">
+    <div>
+      <dt>Source</dt>
+      <dd><a href={`https://github.com/${repo}`}>{repo}</a></dd>
+    </div>
+    {
+      docs && (
+        <div>
+          <dt>Docs</dt>
+          <dd>
+            <a href={docs}>{docsLabel}</a>
+          </dd>
+        </div>
+      )
+    }
+    {
+      channels.length > 0 && (
+        <div>
+          <dt>Install from</dt>
+          <dd>
+            <ul class="channels">
+              {channels.map((channel) => (
+                <li>
+                  <a href={channel.url}>
+                    {channelLabels[channel.kind]}
+                    <span class="sr-only"> page of {name}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </dd>
+        </div>
+      )
+    }
+  </dl>
+</article>
+
+<style>
+  /* A title block, as in the corner of a technical drawing: one frame, ruled fields. */
+  .tool {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .head {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: start;
+    padding: 1.1rem 1.25rem 1rem;
+    border-bottom: 1px solid var(--rule);
+  }
+  .pos {
+    display: inline-block;
+    min-width: 3rem;
+    padding: calc(0.3rem - 1.5px) calc(0.85rem - 1.5px) calc(0.3rem - 1.5px) calc(0.6rem - 1.5px);
+    /* Outlined and chamfered: a border cannot follow the cut, so two backgrounds draw it.
+       The outer layer is the line colour; the inner one, set 1.5px in, is the sheet. */
+    border: 1.5px solid transparent;
+    background:
+      linear-gradient(315deg, transparent 6.4px, var(--sheet) 0) padding-box,
+      linear-gradient(315deg, transparent 7px, var(--family, var(--ink)) 0) border-box;
+    color: var(--family, var(--ink));
+    font-weight: 600;
+  }
+  .pos.lead {
+    padding: 0.3rem 0.85rem 0.3rem 0.6rem;
+    border: 0;
+    background: linear-gradient(315deg, transparent 7px, var(--family, var(--ink)) 0);
+    color: var(--sheet);
+  }
+  .name {
+    font-size: 1.375rem;
+    font-stretch: 105%;
+    font-weight: 700;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+    overflow-wrap: anywhere;
+  }
+  .form {
+    margin-top: 0.3rem;
+    color: var(--ink-soft);
+  }
+
+  .body {
+    flex: 1;
+    padding: 1rem 1.25rem 1.25rem;
+  }
+  .note {
+    margin-top: 0.85rem;
+    padding-left: 0.85rem;
+    border-left: 2px solid var(--family, var(--rule));
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .facts {
+    display: flex;
+    border-top: 1px solid var(--rule);
+  }
+  .fact {
+    flex: 1 1 auto;
+    padding: 0.6rem 1.25rem 0.7rem;
+  }
+  .fact:first-child {
+    flex-grow: 2;
+  }
+  .fact + .fact {
+    border-left: 1px solid var(--rule);
+  }
+  dt {
+    color: var(--ink-soft);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+  }
+  .fact dd {
+    font-weight: 650;
+    font-stretch: 105%;
+  }
+  .fact[data-status] dd::before {
+    /* Filled square: stable. Half: beta. Empty: build from source. */
+    content: '';
+    display: inline-block;
+    width: 0.55rem;
+    height: 0.55rem;
+    margin-right: 0.45rem;
+    border: 1.5px solid currentColor;
+    vertical-align: 0.05em;
+  }
+  .fact[data-status='stable'] dd::before {
+    background: currentColor;
+  }
+  .fact[data-status='beta'] dd::before {
+    background: linear-gradient(135deg, currentColor 50%, transparent 0);
+  }
+
+  .links {
+    border-top: 1px solid var(--rule);
+    padding: 0.4rem 0;
+  }
+  .links > div {
+    display: grid;
+    grid-template-columns: 6.5rem 1fr;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding: 0.35rem 1.25rem;
+  }
+  .links dd {
+    overflow-wrap: anywhere;
+    font-size: 0.9375rem;
+  }
+  .links a {
+    font-weight: 550;
+  }
+  .channels {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.15rem 1.1rem;
+  }
+
+  /* In a narrow block the labels go above their values. */
+  @container (max-width: 26rem) {
+    .head,
+    .body,
+    .fact,
+    .links > div {
+      padding-inline: 1rem;
+    }
+    .links > div {
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+  }
+</style>

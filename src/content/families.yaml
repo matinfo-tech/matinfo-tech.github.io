@@ -26,7 +26,8 @@
       title: Quarterly report
       author: Jane Smith
       pdf:
-        orientation: landscape
+        page_format: A4
+        orientation: portrait
         footer:
           center_text: "Draft, page {page}"
       ---
