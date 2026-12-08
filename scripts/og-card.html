@@ -3,24 +3,36 @@
 <head>
 <meta charset="utf-8">
 <style>
-@font-face { font-family: "Montserrat"; src: url("../node_modules/@fontsource-variable/montserrat/files/montserrat-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
-@font-face { font-family: "Figtree"; src: url("../node_modules/@fontsource-variable/figtree/files/figtree-latin-wght-normal.woff2") format("woff2"); font-weight: 300 900; }
+@font-face { font-family: "Archivo"; src: url("../node_modules/@fontsource-variable/archivo/files/archivo-latin-standard-normal.woff2") format("woff2"); font-weight: 100 900; font-stretch: 62% 125%; }
+@font-face { font-family: "IBM Plex Mono"; src: url("../node_modules/@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
 * { box-sizing: border-box; margin: 0; }
-body { width: 1200px; height: 630px; overflow: hidden; position: relative; background: linear-gradient(115deg, #06131b 55%, #0c272b); color: #f6f6f7; font-family: "Figtree", sans-serif; padding: 72px 80px; display: flex; flex-direction: column; }
-.contours { position: absolute; right: -160px; top: -130px; width: 900px; height: 900px; color: #00e59c; opacity: 0.3; }
-.brand { display: flex; align-items: center; gap: 20px; font: 700 40px "Montserrat", sans-serif; position: relative; }
-.brand img { width: 84px; height: 84px; }
-.brand span { color: #05c36c; }
-h1 { position: relative; margin-top: auto; max-width: 820px; font: 700 76px/1.06 "Montserrat", sans-serif; letter-spacing: -0.02em; }
-p { position: relative; margin-top: 28px; font-size: 30px; color: #9fb8c4; }
-.foot { margin-top: 36px; font-size: 26px; display: flex; gap: 28px; align-items: center; }
-.foot b { color: #05c36c; font-weight: 600; }
+body { width: 1200px; height: 630px; overflow: hidden; background: #eef0eb; color: #06131b; font-family: "Archivo", sans-serif; display: grid; grid-template-rows: 120px 1fr; }
+.band { display: flex; align-items: center; gap: 22px; padding: 0 72px; background: #06131b; color: #eef0eb; font-size: 40px; font-weight: 750; font-stretch: 118%; letter-spacing: -0.015em; }
+.band img { width: 80px; height: 80px; }
+.band span { color: #05c36c; }
+main { display: grid; grid-template-columns: 1fr 380px; gap: 48px; align-items: end; padding: 0 72px 64px; }
+h1 { font-size: 76px; font-weight: 800; font-stretch: 125%; line-height: 0.98; letter-spacing: -0.025em; }
+/* Chamfered frame, as .framed on the site: two backgrounds, since a border cannot follow the cut */
+dl { border: 2px solid transparent; background: linear-gradient(315deg, transparent 14.7px, #f8f9f6 0) padding-box, linear-gradient(315deg, transparent 15.6px, #06131b 0) border-box; font-size: 22px; }
+dl div { display: grid; grid-template-columns: 110px 1fr; padding: 12px 18px; align-items: baseline; }
+dl div + div { border-top: 1px solid #c3cbc4; }
+dt { font-family: "IBM Plex Mono", monospace; font-size: 17px; color: #46555c; }
+dd { font-weight: 650; }
+.cut { width: 64px; height: 64px; background: linear-gradient(315deg, transparent 14px, #05c36c 0); margin-bottom: 28px; }
 </style>
 </head>
 <body>
-<img class="contours" src="../src/assets/contours.svg" alt="">
-<div class="brand"><img src="../src/assets/logo.png" alt="">Matinfo <span>Tech</span></div>
-<h1>Engineering software that makes a difference.</h1>
-<p class="foot">Independent software engineering, Switzerland <b>matinfo.tech</b></p>
+<div class="band"><img src="../src/assets/logo.png" alt=""><b style="font-weight:inherit">Matinfo <span>Tech</span></b></div>
+<main>
+  <div>
+    <div class="cut"></div>
+    <h1>Engineering software that makes a difference.</h1>
+  </div>
+  <dl>
+    <div><dt>Work</dt><dd>Open-source tools</dd></div>
+    <div><dt>Based in</dt><dd>Switzerland</dd></div>
+    <div><dt>Web</dt><dd>matinfo.tech</dd></div>
+  </dl>
+</main>
 </body>
 </html>

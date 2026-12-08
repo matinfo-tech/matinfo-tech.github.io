@@ -13,9 +13,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "^3.7.7",
-    "@fontsource-variable/figtree": "^5.3.1",
-    "@fontsource-variable/jetbrains-mono": "^5.3.1",
-    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource-variable/archivo": "^5.3.1",
+    "@fontsource/ibm-plex-mono": "^5.3.2",
     "astro": "^7.4.14"
   },
   "engines": {
@@ -28,7 +27,6 @@
     "verify": "node scripts/verify.mjs",
     "lighthouse": "node scripts/lighthouse.mjs",
     "icons": "node scripts/make-icons.mjs",
-    "og": "node scripts/make-og.mjs",
-    "contours": "node scripts/make-contours.mjs"
+    "og": "node scripts/make-og.mjs"
   }
 }

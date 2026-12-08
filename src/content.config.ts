@@ -24,6 +24,8 @@ const projects = defineCollection({
   loader: glob({ pattern: '*.yaml', base: './src/content/projects' }),
   schema: z.object({
     name: z.string(),
+    /** What the deliverable is: command line, extension, plugin. */
+    form: z.string(),
     family: reference('families'),
     pitch: z.string().max(200),
     install: z.string().optional(),

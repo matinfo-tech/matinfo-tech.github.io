@@ -1,4 +1,5 @@
 name: markdown-pdf-export
+form: 'Core, command line, MCP server'
 family: markdown-pdf-export
 pitch: The core, the command line and the MCP server. Design pages in Studio, then export from any MCP client or the terminal.
 install: npx -y markdown-pdf-export report.md

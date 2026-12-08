@@ -2,42 +2,26 @@
 import { site } from '../lib/site';
 ---
 
-<section class="contribute" aria-labelledby="contribute-title">
-  <h2 id="contribute-title">Open source, open to contributions</h2>
-  <p>Every project is public on GitHub. Bug reports, feedback and pull requests are welcome.</p>
-  <p class="actions">
-    <a class="btn" href={site.github}>Browse the repositories</a>
-    <a class="btn-ghost" href={`mailto:${site.email}`}>{site.email}</a>
-  </p>
+<section class="sheet" aria-labelledby="contribute-title">
+  <div class="wrap split">
+    <h2 class="split-title" id="contribute-title">Open source, open to contributions</h2>
+    <div>
+      <p class="lead">Every project is public on GitHub. Bug reports, feedback and pull requests are welcome.</p>
+      <p class="actions">
+        <a class="btn" href={site.github}>Browse the repositories</a>
+        <a href={`mailto:${site.email}`}>{site.email}</a>
+      </p>
+    </div>
+  </div>
 </section>
 
 <style>
-  .contribute {
-    margin-top: 5rem;
-    border: 1px solid #1a3748;
-    border-radius: var(--radius-panel);
-    padding: 3rem;
-    background: linear-gradient(115deg, var(--navy) 40%, var(--navy-teal));
-    color: var(--on-navy);
-  }
-  h2 {
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    line-height: 1.2;
-    letter-spacing: -0.015em;
-  }
-  p {
-    margin-top: 0.75rem;
-    max-width: 36rem;
-    color: var(--on-navy-muted);
-  }
   .actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
     margin-top: 1.75rem;
-  }
-
-  @media (max-width: 900px) {
-    .contribute {
-      margin-top: 3.5rem;
-      padding: 2rem 1.5rem;
-    }
+    font-weight: 600;
   }
 </style>

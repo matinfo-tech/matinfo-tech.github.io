@@ -1,0 +1,156 @@
+---
+// The example from the pii-airlock README, drawn as a boundary: what stays on your machine, what leaves it.
+---
+
+<figure class="airlock">
+  <div class="zones">
+    <div class="machine">
+      <p class="zone mono">Your machine</p>
+      <p class="line">
+        <span class="mono step">You write</span>
+        <span class="text">Contact <mark>John Smith</mark> at <mark>john@example.com</mark></span>
+      </p>
+      <p class="line">
+        <span class="mono step">Sent</span>
+        <span class="text">Contact <code>&lt;PERSON_482913&gt;</code> at <code>&lt;EMAIL_ADDRESS_093117&gt;</code></span>
+      </p>
+    </div>
+    <div class="wire" aria-hidden="true">
+      <span class="out"></span>
+      <span class="back"></span>
+    </div>
+    <div class="provider">
+      <p class="zone mono">AI tool</p>
+      <p>Sees the placeholders only.</p>
+    </div>
+  </div>
+  <figcaption>
+    Personal data is swapped for placeholders before the request leaves your machine. In the reply, the
+    placeholders turn back into the originals, on your machine.
+  </figcaption>
+</figure>
+
+<style>
+  .zones {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 4.5rem minmax(9rem, 13rem);
+    align-items: stretch;
+  }
+  .zone {
+    margin-bottom: 1rem;
+    color: var(--ink-soft);
+  }
+
+  /* The boundary of the machine is drawn dashed, as an envelope on a schematic. */
+  .machine {
+    padding: 1.25rem 1.5rem 1.4rem;
+    border: 1.5px dashed var(--family);
+  }
+  .line {
+    display: grid;
+    grid-template-columns: 5.5rem minmax(0, 1fr);
+    gap: 1rem;
+    align-items: baseline;
+  }
+  .line + .line {
+    margin-top: 0.75rem;
+    padding-top: 0.75rem;
+    border-top: 1px solid var(--rule);
+  }
+  .step {
+    color: var(--ink-soft);
+  }
+  .text {
+    overflow-wrap: anywhere;
+  }
+  mark {
+    background: none;
+    color: inherit;
+    text-decoration: underline wavy var(--family);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 0.25em;
+  }
+  code {
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--family);
+    color: var(--family);
+    font-size: 0.875em;
+  }
+
+  .wire {
+    display: grid;
+    align-content: center;
+    gap: 1.25rem;
+    padding-inline: 0.4rem;
+  }
+  .wire span {
+    position: relative;
+    height: 1.5px;
+    background: var(--ink-soft);
+  }
+  .wire span::after {
+    content: '';
+    position: absolute;
+    top: -4px;
+    border-block: 4.75px solid transparent;
+  }
+  .out::after {
+    right: -1px;
+    border-left: 8px solid var(--ink-soft);
+  }
+  .back::after {
+    left: -1px;
+    border-right: 8px solid var(--ink-soft);
+  }
+
+  .provider {
+    padding: 1.25rem 1.25rem 1.4rem;
+    border: 1.5px solid var(--rule);
+    color: var(--ink-soft);
+  }
+
+  figcaption {
+    max-width: 40rem;
+    margin-top: 1rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  @media (max-width: 760px) {
+    .zones {
+      grid-template-columns: 1fr;
+    }
+    .wire {
+      grid-template-columns: auto auto;
+      align-content: stretch;
+      justify-content: center;
+      gap: 1.5rem;
+      height: 3rem;
+      padding: 0;
+    }
+    .wire span {
+      width: 1.5px;
+      height: 100%;
+    }
+    .wire span::after {
+      left: -4px;
+      right: auto;
+      border-inline: 4.75px solid transparent;
+    }
+    .wire .out::after {
+      top: auto;
+      bottom: -1px;
+      border-top: 8px solid var(--ink-soft);
+      border-bottom: 0;
+    }
+    .wire .back::after {
+      top: -1px;
+      border-top: 0;
+      border-bottom: 8px solid var(--ink-soft);
+    }
+    .line {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>

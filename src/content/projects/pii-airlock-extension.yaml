@@ -1,4 +1,5 @@
 name: PII Airlock extension
+form: 'Browser extension'
 family: pii-airlock
 pitch: A browser extension that swaps personal data for placeholders in AI chat messages, on your device, before you hit send.
 repo: matinfo-tech/pii-airlock-extension

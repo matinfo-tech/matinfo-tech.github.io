@@ -1,4 +1,5 @@
 name: Markdown PDF Export for VS Code
+form: 'VS Code extension'
 family: markdown-pdf-export
 pitch: The real PDF beside your Markdown, as you type. Design the header, footer, page numbers and logo by clicking, then export.
 repo: matinfo-tech/vscode-markdown-pdf-export

@@ -42,7 +42,6 @@ The icons and the social card are generated files, kept in `public/`:
 ```sh
 npm run icons   # favicon and app icons, from src/assets/logo.png
 npm run og      # public/og.png, from scripts/og-card.html
-npm run contours   # src/assets/contours.svg, the contour lines of the masthead
 ```
 
 ## Deployment
