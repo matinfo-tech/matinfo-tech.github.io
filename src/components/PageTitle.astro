@@ -1,5 +1,6 @@
 ---
 interface Props {
+  /** Plain-text title. A page can pass marked-up text in the `title` slot instead. */
   title: string;
   lead?: string;
 }
@@ -9,7 +10,7 @@ const { title, lead } = Astro.props;
 
 <div class="wrap page-title">
   <slot name="before" />
-  <h1 class="display">{title}</h1>
+  <h1 class="display"><slot name="title">{title}</slot></h1>
   {lead && <p class="lead">{lead}</p>}
   <slot />
 </div>
