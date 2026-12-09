@@ -1,4 +1,4 @@
-# Matinfo Tech website
+# MatinfoTech website
 
 Static site for https://matinfo.tech, deployed to GitHub Pages from `matinfo-tech/matinfo-tech.github.io`.
 
@@ -65,7 +65,7 @@ Family colours, set through `--family` on `[data-family]`, used for numbers, tag
 - The PII Airlock sheet is `.sealed`: navy-teal (`#0C272B`) in both themes, with `color-scheme: dark` inside.
 - Green button: `--green #05C36C` with navy text, `--mint #00E59C` on hover. Never white text on green. Secondary actions are underlined links, not buttons.
 - The bright greens fail contrast on light backgrounds: use `--accent` for text.
-- The wordmark is written `Matinfo <span class="tech">Tech</span>`: the global `.tech` rule sets "Tech" in `--accent`; the header, on navy, uses `--green`. Pages pass a marked-up title to `PageTitle` in its `title` slot.
+- The wordmark is written `Matinfo<span class="tech">Tech</span>`: the global `.tech` rule sets "Tech" in `--accent`; the header, on navy, uses `--green`. Pages pass a marked-up title to `PageTitle` in its `title` slot.
 - The Swiss red (`#ED0F10`) appears only in the small cross of the home title block.
 
 Fonts, served from the site:
