@@ -1,5 +1,5 @@
 export const site = {
-  name: 'Matinfo Tech',
+  name: 'MatinfoTech',
   tagline: 'Engineering software that makes a difference.',
   description: 'Open-source developer tools, privacy-first AI and modern web technologies.',
   identity: 'Independent software engineering, Switzerland',
