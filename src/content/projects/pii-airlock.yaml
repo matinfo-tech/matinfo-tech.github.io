@@ -6,10 +6,9 @@ install: pipx install pii-airlock
 repo: matinfo-tech/pii-airlock
 docs: https://pii-airlock.matinfo.tech/
 license: MIT
-status: beta
 channels:
   - kind: pypi
     url: https://pypi.org/project/pii-airlock/
   - kind: homebrew
     url: https://github.com/matinfo-tech/homebrew-tap
-order: 1
+order: 2

@@ -9,4 +9,4 @@ channels:
     url: https://chromewebstore.google.com/detail/pii-airlock/idpeabdpdnjmkdichciggghcggoblbjg
   - kind: firefox
     url: https://addons.mozilla.org/en-US/firefox/addon/pii-airlock/
-order: 2
+order: 1

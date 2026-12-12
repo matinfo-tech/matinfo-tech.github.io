@@ -9,4 +9,4 @@ license: MIT
 channels:
   - kind: npm
     url: https://www.npmjs.com/package/markdown-pdf-export
-order: 1
+order: 2
