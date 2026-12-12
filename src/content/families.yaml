@@ -2,7 +2,7 @@
   name: PII Airlock
   pitch: A local privacy layer for AI tools. It swaps personal data for placeholders before a request leaves your machine, then restores the originals in the reply.
   audience: For developers who use Claude Code, Copilot, Codex, Cursor, Aider or a chatbot with real data.
-  order: 1
+  order: 2
   lead: pii-airlock
   example:
     caption: Scrub a line of text from the terminal
@@ -17,8 +17,8 @@
   name: Markdown PDF Export
   pitch: Turn Markdown into a PDF worth sending, with your header, footer, page numbers and logo.
   audience: For people who write reports and documentation in Markdown, in VS Code, Zed, an AI assistant or the terminal.
-  order: 2
-  lead: markdown-pdf-export
+  order: 1
+  lead: vscode-markdown-pdf-export
   example:
     caption: Set the page layout in the front matter of a Markdown file
     code: |

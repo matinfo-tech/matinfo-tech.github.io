@@ -2,7 +2,7 @@
 
 The website of [Matinfo Tech](https://github.com/matinfo-tech), published at <https://matinfo.tech>.
 
-It presents the organization's open-source tools in three families (PII Airlock, Markdown PDF Export, VitePress plugins) and links to each repository, its documentation and its install channels.
+It presents the organization's open-source tools in three families (Markdown PDF Export, PII Airlock, VitePress plugins) and links to each repository, its documentation and its install channels.
 
 ## Develop
 
