@@ -1,7 +1,7 @@
 - id: pii-airlock
   name: PII Airlock
   pitch: A local privacy layer for AI tools. It swaps personal data for placeholders before a request leaves your machine, then restores the originals in the reply.
-  audience: For developers who use Claude Code, Copilot, Codex, Cursor, Aider or a chatbot with real data.
+  audience: For developers who use Claude Code, Copilot, Codex, Cursor, Aider or a chatbot with real data, and for Python code that sends text to a model.
   order: 2
   lead: pii-airlock
   example:
@@ -11,6 +11,7 @@
       # → Contact <PERSON_482913> at <EMAIL_ADDRESS_093117>
   notes:
     - Detection runs on your machine and is built on Microsoft Presidio.
+    - The command is for you and your AI tools. The library, pii-airlock-core, is for your own Python code. They find personal data the same way.
     - Detection is best-effort, not a guarantee.
 
 - id: markdown-pdf-export

@@ -1,0 +1,12 @@
+name: pii-airlock-core
+form: 'Python library'
+family: pii-airlock
+pitch: The same detection, called from your own Python code. Anonymize a text before it goes to a model, restore the answer. No command, no gateway.
+install: pip install pii-airlock-core
+repo: matinfo-tech/pii-airlock
+docs: https://pii-airlock.matinfo.tech/use/python-library
+license: MIT
+channels:
+  - kind: pypi
+    url: https://pypi.org/project/pii-airlock-core/
+order: 3

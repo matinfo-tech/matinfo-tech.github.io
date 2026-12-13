@@ -65,7 +65,7 @@ const { name, pitch } = family.entry.data;
 
   @media (min-width: 721px) {
     [data-family='pii-airlock'] .tools {
-      grid-template-columns: 7fr 5fr;
+      grid-template-columns: 1fr 1fr;
     }
     [data-family='vitepress-plugins'] .tools {
       grid-template-columns: 1fr 1fr;
@@ -78,7 +78,10 @@ const { name, pitch } = family.entry.data;
   }
 
   @media (min-width: 1001px) {
-    /* PII Airlock: intro beside the boundary diagram, the two deliverables below at 7 and 5 columns. */
+    /* PII Airlock: intro beside the boundary diagram, the three deliverables below in a row. */
+    [data-family='pii-airlock'] .tools {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
     [data-family='pii-airlock'] .intro {
       grid-column: 1 / 6;
     }
