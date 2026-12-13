@@ -1,5 +1,5 @@
 ---
-import { getCollection, getEntry } from 'astro:content';
+import { getCollection } from 'astro:content';
 import type { GetStaticPaths } from 'astro';
 import Contribute from '../../components/Contribute.astro';
 import FamilyFigure from '../../components/FamilyFigure.astro';
@@ -17,7 +17,8 @@ export const getStaticPaths = (async () => {
 const family = await getFamily(Astro.params.family);
 const { id } = family.entry;
 const { name, pitch, audience, example, notes } = family.entry.data;
-const lead = await getEntry(family.entry.data.lead);
+/** The first tool in the family with documentation: the example below points to it. */
+const documented = family.tools.find((tool) => tool.entry.data.docs)?.entry.data;
 ---
 
 <Base title={name} description={pitch}>
@@ -64,9 +65,9 @@ const lead = await getEntry(family.entry.data.lead);
             <pre tabindex="0"><code>{example.code.trimEnd()}</code></pre>
           </figure>
           {
-            lead?.data.docs && (
+            documented?.docs && (
               <p class="more">
-                More examples are in the <a href={lead.data.docs}>{lead.data.name} documentation</a>.
+                More examples are in the <a href={documented.docs}>{documented.name} documentation</a>.
               </p>
             )
           }
