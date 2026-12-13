@@ -16,20 +16,24 @@ const docsLabel = docs?.replace(/^https:\/\//, '').replace(/\/$/, '');
 ---
 
 <article class="tool framed" id={tool.entry.id} aria-labelledby={`${tool.entry.id}-name`}>
-  <header class="head">
-    <span class:list={['pos', 'mono', { lead }]} title="Reference number">{tool.pos}</span>
-    <div>
-      <h3 class="name" id={`${tool.entry.id}-name`}>{name}</h3>
-      <p class="form mono">{form}</p>
+  <header class="part head-part">
+    <div class="head">
+      <span class:list={['pos', 'mono', { lead }]} title="Reference number">{tool.pos}</span>
+      <div>
+        <h3 class="name" id={`${tool.entry.id}-name`}>{name}</h3>
+        <p class="form mono">{form}</p>
+      </div>
     </div>
   </header>
 
-  <div class="body">
-    <p>{pitch}</p>
-    {note && <p class="note">{note}</p>}
+  <div class="part">
+    <div class="body">
+      <p>{pitch}</p>
+      {note && <p class="note">{note}</p>}
+    </div>
   </div>
 
-  <dl class="facts">
+  <dl class="part facts">
     <div class="fact" data-status={status}>
       <dt>Status</dt>
       <dd>{statusOf(tool)}</dd>
@@ -40,7 +44,7 @@ const docsLabel = docs?.replace(/^https:\/\//, '').replace(/\/$/, '');
     </div>
   </dl>
 
-  <dl class="links">
+  <dl class="part links">
     <div>
       <dt>Source</dt>
       <dd><a href={`https://github.com/${repo}`}>{repo}</a></dd>
@@ -78,20 +82,30 @@ const docsLabel = docs?.replace(/^https:\/\//, '').replace(/\/$/, '');
 </article>
 
 <style>
-  /* A title block, as in the corner of a technical drawing: one frame, ruled fields. */
+  /* A title block, as in the corner of a technical drawing: one frame, ruled fields.
+     Its four parts (head, body, facts, links) take four rows of the parent grid, so
+     blocks side by side share the row heights and their rules line up. */
   .tool {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  /* Each part, not the block, is the size container: a container has layout
+     containment, and a grid with layout containment cannot be a subgrid. */
+  .part {
     container-type: inline-size;
-    display: flex;
-    flex-direction: column;
   }
 
+  .head-part {
+    border-bottom: 1px solid var(--rule);
+  }
   .head {
     display: grid;
     grid-template-columns: auto 1fr;
     gap: 1rem;
     align-items: start;
     padding: 1.1rem 1.25rem 1rem;
-    border-bottom: 1px solid var(--rule);
   }
   .pos {
     display: inline-block;
@@ -126,7 +140,6 @@ const docsLabel = docs?.replace(/^https:\/\//, '').replace(/\/$/, '');
   }
 
   .body {
-    flex: 1;
     padding: 1rem 1.25rem 1.25rem;
   }
   .note {
