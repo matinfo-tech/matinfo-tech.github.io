@@ -9,4 +9,4 @@ license: MIT
 channels:
   - kind: pypi
     url: https://pypi.org/project/pii-airlock-core/
-order: 3
+order: 2

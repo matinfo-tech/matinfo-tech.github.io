@@ -11,4 +11,4 @@ channels:
     url: https://pypi.org/project/pii-airlock/
   - kind: homebrew
     url: https://github.com/matinfo-tech/homebrew-tap
-order: 2
+order: 1
